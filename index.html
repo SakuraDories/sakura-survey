@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yes/No アンケート</title>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    padding: 40px;
+    background: #f7f7f7;
+  }
+  .box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    display: inline-block;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  button {
+    font-size: 20px;
+    padding: 12px 30px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+  }
+  .yes { background: #4CAF50; color: white; }
+  .no  { background: #F44336; color: white; }
+  #result, #summary {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>アンケート</h2>
+  <p>この質問に「はい」または「いいえ」で答えてください。</p>
+  <p><strong>Q. 今日の気分は良いですか？</strong></p>
+
+  <button class="yes" onclick="answer('はい')">はい</button>
+  <button class="no" onclick="answer('いいえ')">いいえ</button>
+
+  <div id="result"></div>
+  <div id="summary"></div>
+</div>
+
+<script>
+let yesCount = 0;
+let noCount = 0;
+
+function answer(choice) {
+  if (choice === 'はい') {
+    yesCount++;
+  } else {
+    noCount++;
+  }
+
+  document.getElementById("result").innerText = "あなたの回答: " + choice;
+
+  document.getElementById("summary").innerText =
+    "集計結果： はい = " + yesCount + " 件、 いいえ = " + noCount + " 件";
+}
+</script>
+
+</body>
+</html>
